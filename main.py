@@ -20,6 +20,16 @@ OUTPUT_PATH = "/output/entry.txt"
 MAX_CHARS = 240
 
 
+def verify() -> int:
+    """Re-read what was written and confirm it round-trips exactly."""
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == ENTRY, "written entry differs from ENTRY"
+    assert 1 <= len(written) <= MAX_CHARS, "written entry fails the gate"
+    assert written.strip(), "written entry is only whitespace"
+    return len(written)
+
+
 def main() -> None:
     text = ENTRY.strip()
     assert text, "entry must not be empty"
@@ -33,6 +43,8 @@ def main() -> None:
     # file holds one line of exactly len(text) characters.
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    count = verify()
+    print(f"entry.txt: {count} characters")
 
 
 if __name__ == "__main__":
